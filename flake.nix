@@ -30,6 +30,7 @@
             pkgs.azure-cli
             pkgs.terraform
             pkgs.python312
+            pkgs.just
           ];
         };
       }

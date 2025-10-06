@@ -21,24 +21,6 @@ terraform init
 # deploy infrastructure
 terraform apply -var="subscription_id=YOUR_SUBSCRIPTION"
 ```
-This will try deploy the infrastructure. It should fail since you need to udate your key vault permissions with the created key vault. 
-
-Here we grant full access to the key vault for the purpose of this project. This should not be done in production of course.
-
-```sh
- az keyvault set-policy \
-    --name kv-confidential-vm \
-    --resource-group rg-amd-sev-snp \
-    --upn  YOUR_UPN \
-    --key-permissions get list create update delete import backup restore recover purge wrapKey unwrapKey sign verify encrypt decrypt getrotationpolicy setrotationpolicy
-```
-
-Once this is created, you will be able to create the vm:
-
-```sh
-# second terraform apply
-terraform apply
-```
 
 ## Infrastructure
 
@@ -52,5 +34,6 @@ For the purpose of this demonstration, we won't be sendig the attestation quote 
 
 To set up the attestation demo, please run:
 ```sh
-pip install -r attestation_demo/requirements.txt
+just dev
 ```
+
